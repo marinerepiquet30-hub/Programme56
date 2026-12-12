@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mon programme · 70,2 → 56 kg</title>
+<style>
+:root{--bg:#faf8f4;--cd:#fff;--tx:#23302a;--mu:#6b7a72;--ac:#2f7d5b;--a2:#e3f1ea;--bd:#e5e1d8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--cd:#1d2621;--tx:#e8efe9;--mu:#9aa9a0;--ac:#5fc08f;--a2:#22332a;--bd:#2c3832;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a17;--cd:#1d2621;--tx:#e8efe9;--mu:#9aa9a0;--ac:#5fc08f;--a2:#22332a;--bd:#2c3832;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:12px 14px 92px}
+h1{font-size:19px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 4px;color:var(--ac)}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+button,select,input{font:inherit;color:var(--tx)}
+.row button,.days button{flex:1;min-width:44px;padding:9px 6px;border:1px solid var(--bd);background:var(--cd);border-radius:10px}
+.row button.on,.days button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.days{display:flex;gap:4px;margin:8px 0}.days button{flex:1;padding:8px 0;border:1px solid var(--bd);background:var(--cd);border-radius:10px;font-size:14px}
+.ml{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}.ml:last-child{border:0}.ml b{min-width:78px;color:var(--mu);font-weight:600;font-size:13px}
+.pill{display:inline-block;background:var(--a2);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--bd);padding:6px 6px;text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}
+label.k{display:flex;gap:10px;align-items:center;padding:6px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.mu{color:var(--mu);font-size:14px}ul{padding-left:20px;margin:4px 0}li{margin:3px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--mu);font-size:11px;padding:4px 0}nav a span{display:block;font-size:20px}nav a.on{color:var(--ac);font-weight:700}
+.in{display:flex;gap:6px;flex-wrap:wrap}.in input,.in select{flex:1;min-width:80px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.go{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;width:100%;margin-top:8px}
+.bar{height:10px;background:var(--a2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+</style></head><body>
+<main id="m"></main>
+<nav id="nv"></nav>
+<script>
+const $=s=>document.querySelector(s);
+let S;try{S=JSON.parse(localStorage.getItem('cfg'))}catch(e){}S=S||{sem:'A',ph:1,all:false};
+const sv=()=>{try{localStorage.setItem('cfg',JSON.stringify(S))}catch(e){}};
+const J=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+let day=(new Date().getDay()+6)%7;
+const PH=[
+{n:'Amorçage',k:[1250,1700],f:['1 poing','½ poing'],fw:'1½ poing',h:'1 c. à café',hw:'2 c. à café',p:'1 tranche',fl:'3 c. à soupe',t:'Objectif ≈ 67,5 kg · semaines 1 à 4'},
+{n:'Croisière',k:[1300,1700],f:['1 poing','¾ poing'],fw:'1½ poing',h:'1½ c. à café',hw:'2 c. à café',p:'1½ tranche',fl:'4 c. à soupe',t:'Objectif ≈ 62 kg · semaines 5 à 20 · marche 30 min/jour · recharge S9 et S17'},
+{n:'Affinage',k:[1250,1600],f:['¾ poing','½ poing'],fw:'1¼ poing',h:'1 c. à café',hw:'1½ c. à café',p:'1 tranche',fl:'3 c. à soupe',t:'Objectif 56 kg · semaines 21 à ~36 · sport léger · recharge S27'},
+{n:'Stabilisation',k:[1650,1950],f:['1¼ poing','1 poing'],fw:'2 poings',h:'2 c. à café',hw:'2½ c. à café',p:'2 tranches',fl:'5 c. à soupe',t:'56 ± 1 kg · remonte sur 8 semaines (voir le document)'}];
+const M={A:[
+['Porridge pomme-cannelle','Bowl quinoa, pois chiches, crudités','Fruit + 8 amandes','Dal de lentilles corail-épinards + riz (en double)'],
+['Bol de skyr, flocons, fruit','Reste du dal + riz','Yaourt + kiwi','Omelette champignons-fromage, salade, pain'],
+['Tartines fromage frais-concombre, œuf dur, kiwi','Salade tiède de lentilles, chèvre, noix + pain','Fruit + 8 amandes','Pâtes complètes bolo tofu-tomate (en double)'],
+['Porridge pomme-cannelle','Reste des pâtes bolo','Yaourt + fruit','Wok de tofu et légumes + riz (en double)'],
+['Bol de skyr, flocons, fruit','Reste du wok','Fruit + 8 amandes','Quesadilla haricots noirs-fromage + salade'],
+['Pancakes avoine-banane','Croque-monsieur complet + salade','Fruit','Risotto champignons-parmesan + salade + plaisir'],
+['Brunch : œufs brouillés, toast, fruit','Shakshuka + pain','Yaourt','Soupe potiron-lentilles + tartines de chèvre + crumble']],
+B:[
+['Tartines fromage frais-concombre, œuf dur, kiwi','Wrap houmous, crudités, œuf dur','Fruit + 8 amandes','Curry de pois chiches-épinards + riz (en double)'],
+['Porridge poire-cannelle','Reste du curry + riz','Yaourt + kiwi','Minestrone repas + parmesan + pain'],
+['Bol de skyr, flocons, fruit','Salade de pâtes, feta, pois chiches','Fruit + 8 amandes','Tofu croustillant, brocoli + riz (en double)'],
+['Tartines fromage frais-concombre','Reste du tofu','Yaourt + fruit','Chili sin carne + riz (en double)'],
+['Porridge poire-cannelle','Reste du chili','Fruit + 8 amandes','Tortilla pommes de terre-oignon + salade'],
+['Pain perdu + skyr','Burger végé maison + salade','Fruit','Pizza maison + salade + plaisir'],
+['Brunch : œufs brouillés, toast, fruit','Gnocchis poêlés tomates cerises-mozzarella','Yaourt','Velouté carottes-cumin + tartines de chèvre + mug cake']]};
+const CK=['Protéines à chaque repas','2 laitages','Fer + vitamine C (citron, kiwi, poivron)','2 fruits','½ assiette de légumes aux 2 repas','1,5 L d’eau','Marche 20 à 30 min'];
+const seg=(k,a,v,l)=>`<div class="row">${a.map(x=>`<button class="${x==v?'on':''}" onclick="S.${k}=${typeof x=='number'?x:`'${x}'`};sv();go()">${l}${x}</button>`).join('')}</div>`;
+const tb=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const today=()=>new Date().toISOString().slice(0,10);
+function jour(){
+ const we=day>=5?1:0,P=PH[S.ph-1],kc=P.k[we]+(S.all?450:0),m=M[S.sem][day];
+ let ck;try{ck=JSON.parse(localStorage.getItem('c'+today()))}catch(e){}ck=ck||[];
+ const f=we?`${P.fw} au déjeuner et au dîner`:`${P.f[0]} au déjeuner · ${P.f[1]} au dîner`;
+ return `${seg('sem',['A','B'],S.sem,'Semaine ')}${seg('ph',[1,2,3,4],S.ph,'Phase ')}
+<p class="mu">${P.n} · ${P.t}</p>
+<label class="k"><input type="checkbox" ${S.all?'checked':''} onchange="S.all=this.checked;sv();go()">Je allaite (+450 kcal par jour)</label>
+<div class="days">${J.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};go()">${d.slice(0,3)}</button>`).join('')}</div>
+<div class="cd"><h2>${J[day]} · ≈ ${kc} kcal ${we?'🎉':''}</h2>
+${['🌅 Petit-déj','🥗 Déjeuner','🍎 Collation','🌙 Dîner'].map((l,i)=>`<div class="ml"><b>${l}</b><span>${m[i]}</span></div>`).join('')}
+<div style="margin-top:8px"><span class="pill">Féculent : ${f}</span><span class="pill">Huile : ${we?P.hw:P.h} par repas</span><span class="pill">Pain : ${P.p}</span><span class="pill">Flocons : ${P.fl}</span></div>
+<p class="mu">Jour de cantine ? Voir l’onglet Cantine. Plat « en double » : la 2ᵉ portion fait le déjeuner du lendemain.</p></div>
+<div class="cd"><h2>Mon check du jour</h2>${CK.map((c,i)=>`<label class="k"><input type="checkbox" ${ck[i]?'checked':''} onchange="tk(${i},this.checked)">${c}</label>`).join('')}</div>`}
+function tk(i,v){let c;try{c=JSON.parse(localStorage.getItem('c'+today()))}catch(e){}c=c||[];c[i]=v;try{localStorage.setItem('c'+today(),JSON.stringify(c))}catch(e){}}
+function portions(){return `<div class="cd"><h2>Mes repères « sans pesée »</h2>${tb(['Aliment','Repère'],[
+['Féculents cuits','1 poing fermé'],['Légumineuses cuites','1 poing'],['Tofu','1 paume (100 à 120 g)'],['Œufs','2 œufs'],['Skyr / fromage blanc','1 pot (150 g)'],['Fromage','1 pouce'],['Légumes','2 poings cuits ou 2 mains crues'],['Fruit','1 poing'],['Oléagineux','1 petite poignée'],['Huile','1 c. à café = 45 kcal'],['Pain complet','1 tranche (≈ ½ poing)'],['Chocolat noir','2 carrés']])}
+<p class="mu">Piège n°1 : l’huile. 1 c. à soupe versée à l’œil = 90 kcal. Mesure à la c. à café.</p></div>
+<div class="cd"><h2>Assiette modèle</h2><ul><li>½ assiette de légumes</li><li>¼ de protéines</li><li>¼ de féculents (selon ma phase)</li><li>1 filet de bon gras + 1 touche de vitamine C</li></ul></div>
+<div class="cd"><h2>Évolution des portions (lun.–ven.)</h2>${tb(['','Ph.1','Ph.2','Ph.3','Stab.'],[
+['kcal',...PH.map(p=>p.k[0])],['Féculent déj.',...PH.map(p=>p.f[0])],['Féculent dîner',...PH.map(p=>p.f[1])],['Huile',...PH.map(p=>p.h.replace(' c. à café',' cc'))],['Week-end kcal',...PH.map(p=>p.k[1])]])}</div>`}
+function cantine(){return `<div class="cd"><h2>🏢 Cantine végétarienne</h2><p>Le risque n’est pas les calories, c’est le <b>manque de protéines et de fer</b>. Objectif : environ <b>20 g de protéines</b> à midi (2 œufs, ou 1 poing de légumineuses + 1 laitage).</p>
+<h3>Les 4 gestes</h3><ul><li>Regarde le menu la veille</li><li>½ plateau de légumes, puis ta protéine : œufs, légumineuses, tofu, plat végé, fromage</li><li>Féculent : ${PH[S.ph-1].f[0]} (ta portion du déjeuner)</li><li>Un seul extra : fromage, dessert ou pain</li></ul>
+${tb(['','🟢 Je privilégie','🟡 Avec modération','🔴 J’évite'],[
+['Entrée','Crudités, salade, soupe de légumes, œuf dur','Taboulé, salade de pâtes (compte comme féculent)','Feuilletés, quiches, salades mayonnaise'],
+['Protéine','Œufs, omelette, lentilles, pois chiches, haricots, tofu, plat végé du jour','Fromage (1 pouce), gratin de légumes (laisse la moitié de la sauce)','Panés végé, beignets, sauces crémeuses'],
+['Garniture','Légumes verts, ratatouille','Riz, pâtes, semoule, pommes de terre : 1 poing','Frites, purée au beurre, gratin dauphinois'],
+['Dessert','Fruit, yaourt nature, fromage blanc','Compote sans sucre ajouté','Tartes, mousses, flans, glaces'],
+['Boisson','Eau','','Soda, jus']])}
+<h3>3 plateaux types (≈ 500 kcal)</h3><ul><li>Crudités + omelette + haricots verts + 1 poing de riz + fruit</li><li>Soupe + lentilles et légumes + 1 tranche de pain + yaourt nature</li><li>Salade composée (œuf, pois chiches, fromage) + fromage blanc</li></ul>
+<h3>Menu sans protéine (pâtes tomate, quiche de légumes)</h3><p>Ajoute un œuf dur, un yaourt ou du fromage blanc (souvent au bar de la cantine), prends la moitié du féculent, et fais un dîner riche en protéines (tofu, lentilles, œufs).</p>
+<h3>Fer, DHA, B12</h3><p>Associe légumineuses et vitamine C (kiwi, orange, poivron cru) ; café et thé à 1 h d’écart. Sans poisson, mise sur huile de colza et noix, et demande à ton médecin s’il recommande un DHA d’algue.</p>
+<h3>Le soir</h3><p>Pas de compensation. Si la cantine était copieuse : repas de secours (omelette + salade, ou soupe + tartine). Gamelle possible : une portion congelée de dal ou de chili.</p></div>`}
+function sorties(){return `<div class="cd"><h2>🍽️ Au restaurant</h2><ul><li>Regarde la carte avant, ne pars pas affamée (1 yaourt avant)</li><li>Protéine + légumes d’abord, sauces à côté, un seul extra</li><li>Un resto ≈ 700 à 850 kcal : déjeuner léger ce jour-là</li></ul>
+${tb(['Type','Je choisis','J’évite'],[
+['Brasserie','Poisson grillé, omelette + salade, légumes à la place des frites','Frites à volonté, sauces crème'],
+['Italien','Pâtes pomodoro, ½ pizza + salade, caprese','Carbonara, 4 fromages, lasagnes, tiramisu'],
+['Japonais','Soupe miso, edamame, 6 à 8 pièces','Tempura, makis frits, sauce mayo'],
+['Thaï / Viet','Pho, rouleaux frais, curry de légumes (½ riz)','Nems, beignets, curry très coco'],
+['Indien','Dal, chana masala, tandoori, ½ naan nature','Korma, butter chicken, samosas'],
+['Burger','Burger simple ou végé, salade à la place des frites','Menu XL, double steak, milkshake'],
+['Crêperie','Galette complète + salade, 1 crêpe partagée','Caramel beurre salé + chantilly']])}</div>
+<div class="cd"><h2>🍸 Bar et apéro</h2>${tb(['','Boisson','≈ kcal'],[['🟢','Eau gazeuse + citron, thé','0'],['🟢','Vin ou champagne (12 cl)','85'],['🟢','Gin tonic light','100 à 130'],['🟡','Bière 25 cl','100'],['🟡','Spritz','180'],['🟡','Mojito','200 à 250'],['🔴','Pinte, soda, jus','90 à 220'],['🔴','Cocktail crémeux','350 à 450']])}
+<p>1 verre = ton plaisir du jour, 1 verre d’eau entre deux verres. Si tu allaites, le plus simple est de t’abstenir (demande à ta sage-femme).</p>
+<p><b>Grignotages :</b> 🟢 crudités + houmous, edamame, olives, pop-corn nature · 🔴 chips, feuilletés. Mange avant, sers-toi une fois, un apéro dînatoire = ton dîner.</p></div>
+<div class="cd"><h2>🏡 Chez des amis</h2><ul><li>Prévenir avec légèreté : « Je suis végétarienne à la maison, je mange de tout »</li><li>Sers-toi en premier : légumes, protéine, féculent</li><li>« C’est délicieux, je suis rassasiée, merci ! »</li><li>Dessert : 3 bouchées. Après : aucun jeûne, reprise normale au repas suivant</li></ul><p class="mu">Règle 80/20 : un repas n’est pas une semaine.</p></div>`}
+let E=[];try{E=JSON.parse(localStorage.getItem('suivi'))||[]}catch(e){}
+function suivi(){const l=E.length?E[E.length-1].w:70.2,pc=Math.max(0,Math.min(100,(70.2-l)/14.2*100));
+ let g='';if(E.length>1){const a=E.map(e=>e.w),mn=Math.min(56,...a),mx=Math.max(71,...a),x=i=>10+i*(280/(a.length-1)),y=v=>90-(v-mn)/(mx-mn)*80;
+ g=`<svg viewBox="0 0 300 100" width="100%"><line x1="10" x2="290" y1="${y(56)}" y2="${y(56)}" stroke="var(--ac)" stroke-dasharray="4"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/></svg>`}
+ return `<div class="cd"><h2>Mon suivi hebdo</h2><p>Départ 70,2 kg → objectif 56 kg · actuel <b>${l.toFixed(1).replace('.',',')} kg</b> (−${(70.2-l).toFixed(1).replace('.',',')} kg)</p><div class="bar"><i style="width:${pc}%"></i></div>${g}
+<div class="in" style="margin-top:10px"><input id="w" type="number" step="0.1" inputmode="decimal" placeholder="Poids (kg)"><input id="t" type="number" inputmode="decimal" placeholder="Taille (cm)"><select id="e"><option value="">Énergie</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></div><button class="go" onclick="add()">Enregistrer cette semaine</button>
+<p class="mu">1 pesée par semaine, même jour, au réveil. Regarde la moyenne de 3 semaines et ton tour de taille, jamais un seul jour.</p></div>
+<div class="cd"><h2>Historique</h2>${E.length?[...E].reverse().slice(0,12).map((e,i)=>`<div class="ml"><b>${e.d.slice(5).split('-').reverse().join('/')}</b><span>${String(e.w).replace('.',',')} kg${e.t?' · taille '+e.t:''}${e.e?' · énergie '+e.e+'/5':''}</span> <button onclick="del(${E.length-1-i})" style="margin-left:auto;border:0;background:none;color:var(--mu)">✕</button></div>`).join(''):'<p class="mu">Aucune entrée pour l’instant.</p>'}</div>`}
+function add(){const w=parseFloat($('#w').value);if(!w)return;E.push({d:today(),w,t:$('#t').value,e:$('#e').value});st();go()}
+function del(i){E.splice(i,1);st();go()}
+function st(){try{localStorage.setItem('suivi',JSON.stringify(E))}catch(e){}}
+const T=[['jour','🗓️','Jour',jour],['portions','🤚','Portions',portions],['cantine','🏢','Cantine',cantine],['sorties','🍽️','Sorties',sorties],['suivi','📈','Suivi',suivi]];
+function go(){const k=(location.hash||'#jour').slice(1),t=T.find(x=>x[0]==k)||T[0],y=scrollY;
+ $('#m').innerHTML=`<h1>🌿 ${t[2]==='Jour'?'Mon programme':t[2]}</h1>`+t[3]();
+ $('#nv').innerHTML=T.map(x=>`<a href="#${x[0]}" class="${x==t?'on':''}"><span>${x[1]}</span>${x[2]}</a>`).join('');scrollTo(0,y)}
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});go();
+</script></body></html>
